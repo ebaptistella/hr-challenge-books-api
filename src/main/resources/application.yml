@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: books-api
+  messages:
+    basename: messages
+    encoding: UTF-8
+  datasource:
+    url: jdbc:h2:mem:booksdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+# Actuator: expose health, info and metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Swagger UI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
